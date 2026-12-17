@@ -1,0 +1,17 @@
+# The knowledge base the agent searches (solarian-kb). Each markdown file is
+# split at its headings: a FAQ is a file of "## Question" headings, each
+# followed by its answer; other documents are searched a section at a time.
+
+# Globs relative to the project.
+documents:
+  - knowledge/*.md
+# The tool the agent calls, and what the documents cover: the planner reads
+# this to know when to call it.
+tool_name: search_knowledge
+about: the knowledge base
+# Entries one search returns, and how much of each.
+top_k: 3
+max_chars: 1500
+# How much of an entry's heading a sentence must contain for
+# KnowledgeBase.mentioned to attach it to a message.
+mention_coverage: 0.5

@@ -1,0 +1,37 @@
+[project]
+name = "solarian-kb"
+version = "0.1.0"
+description = "A knowledge base of markdown FAQs and documents as a tool for Solarian's agentic controller."
+authors = [
+    {name = "Raul Garreta", email = "raul@solarian.dev"}
+]
+readme = "README.md"
+license = {text = "Apache-2.0"}
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+requires-python = ">=3.10"
+dependencies = [
+    "solarian>=0.10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+# Build only the plugin package. This disables setuptools flat-layout
+# auto-discovery, which otherwise fails when the plugin root also contains
+# non-package directories such as `assets/`, `tests/`, or `docs/`.
+[tool.setuptools.packages.find]
+include = ["solarian_kb*"]
+
+# `solarian install` copies templates/kb.yaml to conf/kb.yaml.
+# `solarian agent sync` adds agent/AGENTS.md and agent/skills to each project's agent files.
+[tool.setuptools.package-data]
+solarian_kb = ["templates/*.yaml", "agent/*.md", "agent/skills/*/*"]
+
+# A controller lists a KnowledgeBase in function_tools itself; the entry point is
+# how `solarian agent sync` and `solarian doctor` find the plugin.
+[project.entry-points."solarian.function_tools"]
+kb = "solarian_kb.base:KnowledgeBase"

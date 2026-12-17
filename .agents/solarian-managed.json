@@ -1,0 +1,9 @@
+{
+  "solarian": "0.10.0",
+  "files": {
+    ".agents/skills/plugin-dev/SKILL.md": "3095be8514d14aaef64c12e1cbc8d5ea38566159543dd65385b0f039a12f05a4",
+    ".claude/skills/plugin-dev/SKILL.md": "3095be8514d14aaef64c12e1cbc8d5ea38566159543dd65385b0f039a12f05a4",
+    "AGENTS.md": "69ac35bac62301405a84f51fa947db645dc2f2e965d0666c76175b1e0591a01e",
+    "CLAUDE.md": "14f8167bf15499dfa436aef1c31a49538e231289e30bbb2668218748fec5f26d"
+  }
+}
